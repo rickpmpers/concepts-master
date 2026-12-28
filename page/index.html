@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAGE: Personal AI Governance Enterprise — concepts.selfserved.ai</title>
+  <meta name="description" content="Local-first, zero-telemetry AI risk assessment and governance workbench with passwordless email OTP, Ed25519 signed packages, and fail-closed human review.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090b0e;
+      --surface: #12151c;
+      --card: #181d26;
+      --card-hover: #212734;
+      --border: #262c3a;
+      --border-accent: #384257;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-glow: rgba(59, 130, 246, 0.25);
+      --emerald: #10b981;
+      --mint: #67f5c8;
+      --purple: #8b5cf6;
+      --amber: #f59e0b;
+      --cyan: #06b6d4;
+      --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .glow-bg {
+      position: absolute;
+      top: -220px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1000px;
+      height: 500px;
+      background: radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.14), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header {
+      max-width: 1120px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 2rem 1.5rem 1rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: #ffffff; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--mint);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #ffffff 40%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .lead {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 820px;
+      margin-bottom: 1.75rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--emerald);
+      color: #06140f;
+    }
+    .btn-primary:hover {
+      background: var(--mint);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      border-color: var(--border-accent);
+      background: var(--card);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 0 1.5rem 3.5rem;
+      flex: 1;
+      position: relative;
+      z-index: 10;
+    }
+
+    .quote-box {
+      background: var(--surface);
+      border-left: 4px solid var(--emerald);
+      padding: 1.35rem 1.5rem;
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 2.75rem;
+      color: #cbd5e1;
+      font-size: 0.98rem;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      color: #ffffff;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.35rem;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .card:hover { border-color: var(--border-accent); }
+
+    .card-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--mint);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .card p, .card li {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .card li {
+      padding-left: 1.1rem;
+      position: relative;
+    }
+
+    .card li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    .mono-chip {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      color: #e2e8f0;
+      display: inline-block;
+    }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .flow-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .flow-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--cyan);
+      margin-bottom: 0.4rem;
+    }
+
+    .flow-step h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+      color: #ffffff;
+    }
+
+    .flow-step p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .standards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 3rem;
+    }
+
+    .std-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+    }
+
+    .std-id {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--purple);
+      margin-bottom: 0.25rem;
+    }
+
+    .std-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #ffffff;
+      margin-bottom: 0.25rem;
+    }
+
+    .std-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      margin-bottom: 2rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.95rem 1.15rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--card);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    td { color: var(--text-muted); }
+    td strong { color: var(--text); }
+
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer a { color: var(--text-muted); text-decoration: none; }
+    footer a:hover { color: #ffffff; }
+  </style>
+</head>
+<body>
+  <div class="glow-bg"></div>
+
+  <header>
+    <div class="nav-bar">
+      <a href="https://concepts.selfserved.ai" class="logo">
+        <span class="logo-dot"></span>
+        concepts.selfserved.ai
+      </a>
+      <div class="nav-links">
+        <a href="https://page.selfserved.ai" class="back-link">page.selfserved.ai</a>
+        <a href="https://airm.selfserved.ai" class="back-link">airm.selfserved.ai</a>
+        <a href="https://concepts.selfserved.ai" class="back-link">&larr; Back to Concepts Master</a>
+      </div>
+    </div>
+
+    <div class="badge">Sovereign Governance Architecture</div>
+    <h1>PAGE: Personal AI Governance Enterprise</h1>
+    <p class="lead">A local-first, zero-telemetry AI risk assessment and governance workbench with passwordless email OTP provisioning, Ed25519-signed verification packages, and fail-closed human review.</p>
+
+    <div class="cta-row">
+      <a href="https://page.selfserved.ai" class="btn btn-primary">Launch page.selfserved.ai &rarr;</a>
+      <a href="/quantitative-ai-risk-modeling/" class="btn btn-secondary">Read Quantitative AI Risk Model</a>
+      <a href="https://airm.selfserved.ai" class="btn btn-secondary">Explore AIRM</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="quote-box">
+      <strong>Core Invariant:</strong> Scores, evidence, and governance records never leave the local workbench container. Signed verification packages fetched from <span class="mono-chip">mb.selfserved.ai</span> are verified with Ed25519 and held in <span class="mono-chip">verified_pending_approval</span> until explicitly approved by a human operator; every probe emits evidence with <span class="mono-chip">Maturity: nil</span> for human review.
+    </div>
+
+    <h2 class="section-title">Three-Repository Ecosystem</h2>
+    <p class="section-sub">Separation of public documentation, cryptographic package distribution, and zero-telemetry local execution.</p>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-kicker">01 · Public Presence</div>
+        <h3>page-site</h3>
+        <p><span class="mono-chip">rickpmpers/page-site</span> &middot; <span class="mono-chip">page.selfserved.ai</span></p>
+        <ul>
+          <li>Static HTML/CSS/JS showcase with Sovereign Signal design tokens and animated architecture diagrams.</li>
+          <li>Passwordless OTP signup &amp; self-service API key onboarding flow.</li>
+          <li>Interactive standards matrix and quickstart deployment guide.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-kicker">02 · Model Broker</div>
+        <h3>page-broker</h3>
+        <p><span class="mono-chip">rickpmpers/page-broker</span> &middot; <span class="mono-chip">mb.selfserved.ai</span></p>
+        <ul>
+          <li>Go service issuing passwordless email OTPs (salted SHA-256, 10m TTL, max 5 attempts) and per-container <span class="mono-chip">page_live_*</span> keys.</li>
+          <li>Curated + synthesized verification packages for mapped and unmapped AI stacks.</li>
+          <li>Signs canonical package manifests with Ed25519; publishes keys at <span class="mono-chip">/.well-known/page-signing-keys.json</span>.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-kicker">03 · Local Workbench</div>
+        <h3>page-workbench</h3>
+        <p><span class="mono-chip">rickpmpers/page-workbench</span> &middot; <span class="mono-chip">127.0.0.1:8080</span></p>
+        <ul>
+          <li>Non-root Docker Go container (<span class="mono-chip">UID 10001</span>, <span class="mono-chip">CGO_ENABLED=0</span>, pure-Go <span class="mono-chip">modernc.org/sqlite</span>).</li>
+          <li>Local Model Registry, Change Records, Incident Logs, and Asset Inventory.</li>
+          <li>Fail-closed package verification &amp; read-only local probes (e.g., Ollama exposure &amp; digest pinning).</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="section-title">5-Stage Operational Flow</h2>
+    <p class="section-sub">From passwordless provisioning to local, human-gated governance evidence.</p>
+
+    <div class="flow-grid">
+      <div class="flow-step">
+        <div class="flow-num">STAGE 01</div>
+        <h4>Email OTP Auth</h4>
+        <p>User requests a 6-digit OTP on <span class="mono-chip">mb.selfserved.ai</span>; zero passwords stored anywhere.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">STAGE 02</div>
+        <h4>Container API Key</h4>
+        <p>Portal mints a scoped <span class="mono-chip">page_live_...</span> key shown once; only its SHA-256 hash is persisted.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">STAGE 03</div>
+        <h4>Signed Packages</h4>
+        <p>Workbench posts its asset inventory and receives Ed25519-signed manifests from the broker.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">STAGE 04</div>
+        <h4>Fail-Closed Gate</h4>
+        <p>Signature is verified locally and held as <span class="mono-chip">verified_pending_approval</span> until human sign-off.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">STAGE 05</div>
+        <h4>Local Probes</h4>
+        <p>Approved checks run read-only inside the host perimeter and record <span class="mono-chip">Maturity: nil</span> evidence in SQLite.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Seven Canonical Standards</h2>
+    <p class="section-sub">Every check, model registry record, change log, and incident maps directly to seven governance frameworks.</p>
+
+    <div class="standards-grid">
+      <div class="std-pill">
+        <div class="std-id">nist_ai_rmf</div>
+        <div class="std-name">NIST AI RMF 1.0</div>
+        <div class="std-desc">Govern, Map, Measure, and Manage lifecycle controls.</div>
+      </div>
+      <div class="std-pill">
+        <div class="std-id">nist_ai_600_1</div>
+        <div class="std-name">NIST AI 600-1</div>
+        <div class="std-desc">Generative AI profile for provenance, CBRN, and confabulation risk.</div>
+      </div>
+      <div class="std-pill">
+        <div class="std-id">iso_42001</div>
+        <div class="std-name">ISO/IEC 42001</div>
+        <div class="std-desc">AI Management System (AIMS) organizational governance.</div>
+      </div>
+      <div class="std-pill">
+        <div class="std-id">iso_42005</div>
+        <div class="std-name">ISO/IEC 42005</div>
+        <div class="std-desc">AI system impact assessment and stakeholder harm tracking.</div>
+      </div>
+      <div class="std-pill">
+        <div class="std-id">iso_23894</div>
+        <div class="std-name">ISO/IEC 23894</div>
+        <div class="std-desc">AI risk management guidance and treatment workflows.</div>
+      </div>
+      <div class="std-pill">
+        <div class="std-id">owasp_llm_top_10</div>
+        <div class="std-name">OWASP LLM Top 10</div>
+        <div class="std-desc">Prompt injection, excessive agency, supply chain, and exposure checks.</div>
+      </div>
+      <div class="std-pill">
+        <div class="std-id">mitre_atlas</div>
+        <div class="std-name">MITRE ATLAS</div>
+        <div class="std-desc">Adversarial threat tactics and technique mapping for ML systems.</div>
+      </div>
+    </div>
+
+    <h2 class="section-title">PAGE vs. AIRM: Shared Core, Distinct Trust Models</h2>
+    <p class="section-sub"><span class="mono-chip">page-workbench</span> is seeded from <span class="mono-chip">AIRiskModeling</span>, preserving the same Go engine and <span class="mono-chip">Maturity: nil</span> invariant.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>PAGE (page.selfserved.ai)</th>
+            <th>AIRM (airm.selfserved.ai)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Primary Audience</strong></td>
+            <td>Individuals, researchers, and internal AI teams</td>
+            <td>Policyholders and cyber/AI insurance carriers</td>
+          </tr>
+          <tr>
+            <td><strong>Outbound Telemetry</strong></td>
+            <td><strong>Zero bytes outbound</strong> — scores &amp; evidence stay local</td>
+            <td>Score-only <span class="mono-chip">CarrierAssessment</span> export</td>
+          </tr>
+          <tr>
+            <td><strong>Package Distribution</strong></td>
+            <td>Ed25519-signed manifests from <span class="mono-chip">mb.selfserved.ai</span> with human approval gate</td>
+            <td>Policyholder container + carrier underwriting sync</td>
+          </tr>
+          <tr>
+            <td><strong>Financial Modeling</strong></td>
+            <td>Standards readiness &amp; gap tracking</td>
+            <td>FAIR 50,000-iteration Monte Carlo EAL &amp; dynamic premium adjustment</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>
+    <div>&copy; 2026 selfserved.ai &middot; PAGE (Personal AI Governance Enterprise)</div>
+    <div style="display:flex; gap:1.25rem;">
+      <a href="https://page.selfserved.ai">page.selfserved.ai</a>
+      <a href="https://concepts.selfserved.ai">Concepts Master</a>
+      <a href="https://selfserved.ai">selfserved.ai</a>
+    </div>
+  </footer>
+
+  <script src="/telemetry.js" defer></script>
+</body>
+</html>

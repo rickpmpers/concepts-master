@@ -15,6 +15,7 @@ The canonical self-hosted showcase and directory for public concepts under `self
 1. **[Quantitative AI Risk Modeling](quantitative-ai-risk-modeling/)**: Open-source diagnostic telemetry, FAIR loss engine, 50,000-iteration Monte Carlo Beta-PERT distributions, and capped policy limits powering the [AIRM](https://airm.selfserved.ai) platform.
 2. **[Sovereign Personal AI Stack](sovereign-ai-stack/)**: Local autonomous agent harness blueprint.
 3. **[GPUpower Telemetry Wallpaper HUD](gpupower/)**: Low-overhead native Linux (GNOME/Wayland) wallpaper telemetry HUD on AMD Ryzen 9 9900X & NVIDIA RTX 5080 with 4-hour rolling trend sparklines, thread heatmaps, and zero-overhead systemd timer execution. Source on [GitHub](https://github.com/rickpmpers/gpupower).
+4. **[PAGE: Personal AI Governance Enterprise](page/)**: Local-first, zero-telemetry AI governance workbench with passwordless email OTP, Ed25519-signed verification packages, and fail-closed human review (`page.selfserved.ai`, `mb.selfserved.ai`).
 
 ## Canonical Concept Mappings (External Showcases)
 - **[Project SUN](https://sun.selfserved.ai)**: Decentralized solar-powered edge AI mesh with multi-family domestic hot water thermal recapture.
